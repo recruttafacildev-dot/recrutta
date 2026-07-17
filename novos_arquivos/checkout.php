@@ -10,6 +10,7 @@ $profissao = isset($_GET['profissao']) ? htmlspecialchars($_GET['profissao']) : 
 
 $nome_candidato = "Candidato";
 if ($id_candidato > 0) {
+<<<<<<< HEAD
     $stmt = $conn->prepare("SELECT nome FROM candidatos WHERE id = ?");
     $stmt->bind_param("i", $id_candidato);
     $stmt->execute();
@@ -18,12 +19,19 @@ if ($id_candidato > 0) {
         $nome_candidato = $row['nome'];
     }
     $stmt->close();
+=======
+    $result = $conn->query("SELECT nome FROM candidatos WHERE id = $id_candidato");
+    if ($result && $row = $result->fetch_assoc()) {
+        $nome_candidato = $row['nome'];
+    }
+>>>>>>> f77853690fc431b619f7b714316b226df6bc3306
 }
 ?>
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8">
+<<<<<<< HEAD
   <title>Checkout de Pagamento - Recrutta Fácil</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="assets/css/bootstrap.min.css">
@@ -34,6 +42,25 @@ if ($id_candidato > 0) {
 
 <?php include("includes/navbar.php"); ?>
 
+=======
+  <title>Checkout de Pagamento - RecrutaFácil</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootstrap local ou CDN -->
+  <link rel="stylesheet" href="assets/css/bootstrap.min.css">
+<link rel="stylesheet" href="assets/css/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.php">🚀 RecrutaFácil</a>
+    <span class="navbar-text text-white">
+      Olá, <strong><?php echo htmlspecialchars($nome_candidato); ?></strong>
+    </span>
+  </div>
+</nav>
+>>>>>>> f77853690fc431b619f7b714316b226df6bc3306
 
 <div class="container my-5">
   <div class="card shadow-sm border-0">
@@ -70,6 +97,10 @@ if ($id_candidato > 0) {
         <div class="tab-pane fade show active text-center" id="pix">
           <p class="text-muted small">Escaneie o QR Code abaixo para pagar instantaneamente</p>
           <div class="bg-white p-3 d-inline-block border rounded mb-3 shadow-sm">
+<<<<<<< HEAD
+=======
+            <!-- Aqui você pode integrar um QR Code real -->
+>>>>>>> f77853690fc431b619f7b714316b226df6bc3306
             <span class="text-secondary">[QR Code Pix]</span>
           </div>
           <button class="btn btn-outline-secondary btn-sm fw-bold mb-3">📋 Copiar Código Pix</button>
@@ -103,10 +134,21 @@ if ($id_candidato > 0) {
 
 <!-- Rodapé -->
 <footer class="bg-primary text-white text-center py-4 mt-5 shadow-sm">
+<<<<<<< HEAD
   <p class="mb-1">© 2026 Recrutta Fácil - Todos os direitos reservados</p>
+=======
+  <p class="mb-1">© 2026 🚀 RecrutaFácil - Todos os direitos reservados</p>
+>>>>>>> f77853690fc431b619f7b714316b226df6bc3306
   <small>Desenvolvido com <a href="https://getbootstrap.com/" target="_blank" class="text-warning fw-bold">Bootstrap</a></small>
 </footer>
 
 <script src="assets/js/bootstrap.bundle.min.js"></script>
+<<<<<<< HEAD
 </body>
 </html>
+=======
+
+</body>
+</html>
+
+>>>>>>> f77853690fc431b619f7b714316b226df6bc3306

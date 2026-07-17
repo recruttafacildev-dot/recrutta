@@ -1,9 +1,16 @@
 <?php
 session_start();
+<<<<<<< HEAD
 include("../db.php");
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $email = trim($_POST['email']);
+=======
+include("db.php"); // conexão com MariaDB
+
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $email = $_POST['email'];
+>>>>>>> f77853690fc431b619f7b714316b226df6bc3306
     $senha = $_POST['senha'];
 
     $sql = "SELECT * FROM usuarios WHERE email = ?";
@@ -20,6 +27,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION['role'] = $user['role'];
 
             if ($user['role'] === 'admin') {
+<<<<<<< HEAD
                 header("Location: ../admin/painel.php");
             } elseif ($user['role'] === 'candidato') {
                 header("Location: ../candidato/dashboard.php");
@@ -34,10 +42,23 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         }
     } else {
         $erro = "Usuário não encontrado.";
+=======
+                header("Location: admin/painel_admin.php");
+            } else {
+                header("Location: index.php");
+            }
+            exit();
+        } else {
+            echo "Senha incorreta.";
+        }
+    } else {
+        echo "Usuário não encontrado.";
+>>>>>>> f77853690fc431b619f7b714316b226df6bc3306
     }
 }
 ?>
 
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -94,3 +115,5 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <script src="assets/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
+=======
+>>>>>>> f77853690fc431b619f7b714316b226df6bc3306
