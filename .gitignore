@@ -1,0 +1,20 @@
+# Arquivos de configuração
+db.php
+config.php
+
+# Backups e dumps de banco
+*.sql
+
+# Arquivos temporários
+*.log
+*.tmp
+*.save
+
+# Arquivos de teste
+teste.php
+teste.txt
+
+# Pastas de cache
+/vendor/
+/node_modules/
+/cache/
